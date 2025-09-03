@@ -1,0 +1,82 @@
+* {
+  box-sizing: border-box;
+  &::before, &::after {
+    box-sizing: border-box;
+  }
+}
+
+body {
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  background: #111;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.credit {
+  position: fixed;
+  padding: 1rem;
+  right: 0;
+  bottom: 0;
+  font-size: 0.8rem;
+  color: #fff;
+  a {
+    color: #fff;
+    text-decoration: none;
+  }
+}
+
+.wordart {
+  position: relative;
+  display: inline-block;
+  .preview {
+    margin: 0 0 2rem;
+    padding: 2rem;
+  }
+  animation: rotate 10s linear infinite;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotateZ(0deg);
+  }
+  100% {
+    transform: rotateZ(360deg);
+  }
+}
+
+h1 {
+  font-size: 9vmin;
+  white-space: nowrap;
+  overflow: hidden;
+  
+}
+
+section {
+  position: relative;
+
+  &.style-twentyone {
+    .wordart {
+      transform: scaleY(1.5) skewY(-8deg) rotateZ(-3deg) translateZ(0);
+      .preview {
+        font-family: Impact, sans-serif;
+        color: transparent;
+        background: linear-gradient(to bottom left, #fee601, #fee601 15%, #fe4201);
+        -webkit-text-fill-color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        &::before {
+          position: absolute;
+          content: attr(data-content);
+          z-index: -1;
+          text-shadow: 1px 0 0 #813300, 0 1px 0 #c14d00, 2px 1px 0.35px #813300, 1px 2px 0.35px #c14d00, 3px 2px 0.35px #813300, 2px 3px 0.35px #c14d00, 4px 3px 0.35px #813300, 3px 4px 0.35px #c14d00, 5px 4px 0.35px #813300, 4px 5px 0.35px #c14d00, 6px 5px 0.35px #813300, 5px 6px 0.35px #c14d00, 7px 6px 0.35px #813300, 6px 7px 0.35px #c14d00;
+        }
+      }
+    }
+  }
+}
